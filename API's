@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Consumo de APIs</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    section {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    img {
+      width: 100px;
+      border-radius: 50%;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🌐 Projeto de APIs</h1>
+
+  <!-- SEÇÃO 1: Usuário Aleatório -->
+  <section>
+    <h2>👤 Usuário Aleatório</h2>
+    <div id="usuario"></div>
+    <button onclick="carregarUsuario()">Gerar usuário</button>
+  </section>
+
+  <!-- SEÇÃO 2: CEP -->
+  <section>
+    <h2>📍 Buscar CEP</h2>
+    <input type="text" id="cep" placeholder="Digite o CEP">
+    <button onclick="buscarCEP()">Buscar</button>
+    <div id="resultadoCEP"></div>
+  </section>
+
+  <!-- SEÇÃO 3: Pokémon -->
+  <section>
+    <h2>⚡ Pokémon</h2>
+    <button onclick="carregarPokemon()">Mostrar Pokémon</button>
+    <div id="pokemon"></div>
+  </section>
+
+  <script>
+    // API 1: Random User
+    function carregarUsuario() {
+      fetch('https://randomuser.me/api/')
+        .then(res => res.json())
+        .then(dados => {
+          const user = dados.results[0];
+
+          document.getElementById('usuario').innerHTML = `
+            <img src="${user.picture.medium}">
+            <p>Nome: ${user.name.first} ${user.name.last}</p>
+            <p>Email: ${user.email}</p>
+          `;
+        });
+    }
+
+    // API 2: ViaCEP
+    function buscarCEP() {
+      const cep = document.getElementById('cep').value;
+
+      fetch(`https://viacep.com.br/ws/${cep}/json/`)
+        .then(res => res.json())
+        .then(dados => {
+          document.getElementById('resultadoCEP').innerHTML = `
+            <p>Cidade: ${dados.localidade}</p>
+            <p>Estado: ${dados.uf}</p>
+            <p>Bairro: ${dados.bairro}</p>
+          `;
+        });
+    }
+
+    // API 3: PokéAPI
+    function carregarPokemon() {
+      fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
+        .then(res => res.json())
+        .then(dados => {
+          document.getElementById('pokemon').innerHTML = `
+            <img src="${dados.sprites.front_default}">
+            <p>Nome: ${dados.name}</p>
+            <p>Altura: ${dados.height}</p>
+          `;
+        });
+    }
+  </script>
+
+</body>
+</html>
+
